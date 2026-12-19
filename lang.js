@@ -7,6 +7,7 @@
   };
   const els = [...document.querySelectorAll('[data-en]')].map(e => [e, e.textContent, e.dataset.en]);
   const alts = [...document.querySelectorAll('[data-en-alt]')].map(e => [e, 'alt', e.alt, e.dataset.enAlt]);
+  for (const k of ['src', 'href']) for (const e of document.querySelectorAll(`[data-en-${k}]`)) alts.push([e, k, e.getAttribute(k), e.getAttribute('data-en-' + k)]);
   for (const e of document.querySelectorAll('[data-en-label]')) alts.push([e, 'aria-label', e.getAttribute('aria-label'), e.dataset.enLabel]);
   const set = l => {
     const en = l === 'en';
